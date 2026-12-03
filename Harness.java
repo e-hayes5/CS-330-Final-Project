@@ -16,7 +16,7 @@ public class Harness{
             long heapTime = 0;
 
             for(int j=0; j<=trials-1; j++){
-                int[] A = RandomIntegers.generate(n);
+                int[] A = RandomIntegers.generateArray(n);
                 int[] B = A.clone();
 
                 long start = bean.getCurrentThreadCpuTime();
