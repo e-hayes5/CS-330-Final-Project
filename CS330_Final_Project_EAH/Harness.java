@@ -8,7 +8,7 @@ public class Harness{
 
         System.out.println("n, Selection Count, Selection CPU ms, Heap Count, Heap CPU ms");
 
-        for(int i=0; i<=sizes.length-1;is++){
+        for(int i=0; i<=sizes.length-1;i++){
             int n = sizes[i];
             long selectionCount = 0;
             long selectionTime = 0;
