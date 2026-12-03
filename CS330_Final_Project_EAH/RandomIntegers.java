@@ -9,7 +9,7 @@ public class RandomIntegers{
         System.out.println(Arrays.toString(A));
         scanner.close();
     }
-    public static int[] generate(int n){
+    public static int[] generateArray(int n){
         Random random = new Random();
         int[] A = new int[n];
 
