@@ -6,8 +6,15 @@ public class Harness{
         int[] sizes = {25, 100, 500, 1000, 5000, 10000};
         int trials = 10;
 
-        System.out.println("n, Selection Mean Count, Selection Best Count, Selection Worst Count, Selection CPU ms, "
-            + "Heap Mean Count, Heap Best Count, Heap Worst Count, Heap CPU ms");
+        // Results saved for each size, then printed as two tables at the end
+        double[] selectionMean = new double[sizes.length];
+        long[] selectionBestAll = new long[sizes.length];
+        long[] selectionWorstAll = new long[sizes.length];
+        double[] selectionMs = new double[sizes.length];
+        double[] heapMean = new double[sizes.length];
+        long[] heapBestAll = new long[sizes.length];
+        long[] heapWorstAll = new long[sizes.length];
+        double[] heapMs = new double[sizes.length];
 
         for(int i=0; i<=sizes.length-1;i++){
             int n = sizes[i];
@@ -49,15 +56,27 @@ public class Harness{
                 }
             }
 
-            System.out.println(n + ", "
-                + String.format("%.1f", (double) selectionCount/trials) + ", "
-                + selectionBest + ", "
-                + selectionWorst + ", "
-                + selectionTime/trials/1000000.0 + ", "
-                + String.format("%.1f", (double) heapCount/trials) + ", "
-                + heapBest + ", "
-                + heapWorst + ", "
-                + heapTime/trials/1000000.0);
+            selectionMean[i] = (double) selectionCount/trials;
+            selectionBestAll[i] = selectionBest;
+            selectionWorstAll[i] = selectionWorst;
+            selectionMs[i] = selectionTime/trials/1000000.0;
+            heapMean[i] = (double) heapCount/trials;
+            heapBestAll[i] = heapBest;
+            heapWorstAll[i] = heapWorst;
+            heapMs[i] = heapTime/trials/1000000.0;
+        }
+
+        printTable("Selection Sort", sizes, selectionMean, selectionBestAll, selectionWorstAll, selectionMs);
+        System.out.println();
+        printTable("Heap Sort", sizes, heapMean, heapBestAll, heapWorstAll, heapMs);
+    }
+
+    public static void printTable(String name, int[] sizes, double[] mean, long[] best, long[] worst, double[] ms){
+        System.out.println(name);
+        System.out.printf("%8s %14s %14s %14s %10s%n", "n", "Mean", "Best", "Worst", "CPU ms");
+        System.out.printf("%8s %14s %14s %14s %10s%n", "--------", "--------------", "--------------", "--------------", "----------");
+        for(int i=0; i<=sizes.length-1; i++){
+            System.out.printf("%,8d %,14.1f %,14d %,14d %10.4f%n", sizes[i], mean[i], best[i], worst[i], ms[i]);
         }
     }
 }
