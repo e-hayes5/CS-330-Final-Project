@@ -24,7 +24,7 @@ public class SelectionSort{
             }
         }
     }
-    public static long sort(A){
+    public static long sort(int[] A){
         int n = A.length;
 
         long comparisons=0;
